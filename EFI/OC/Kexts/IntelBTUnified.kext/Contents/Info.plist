@@ -2,50 +2,58 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>BuildMachineOSBuild</key>
-	<string>19H2026</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleExecutable</key>
-	<string>IntelBluetoothFirmware</string>
+	<string>IntelBTUnified</string>
 	<key>CFBundleIdentifier</key>
-	<string>com.zxystd.IntelBluetoothFirmware</string>
+	<string>local.IntelBTUnified</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>IntelBluetoothFirmware</string>
+	<string>IntelBTUnified</string>
 	<key>CFBundlePackageType</key>
 	<string>KEXT</string>
 	<key>CFBundleShortVersionString</key>
-	<string>2.4.0</string>
-	<key>CFBundleSupportedPlatforms</key>
-	<array>
-		<string>MacOSX</string>
-	</array>
+	<string>1.3.0</string>
 	<key>CFBundleVersion</key>
-	<string>2.4.0</string>
-	<key>DTCompiler</key>
-	<string>com.apple.compilers.llvm.clang.1_0</string>
-	<key>DTPlatformBuild</key>
-	<string>12D4e</string>
-	<key>DTPlatformName</key>
-	<string>macosx</string>
-	<key>DTPlatformVersion</key>
-	<string>11.1</string>
-	<key>DTSDKBuild</key>
-	<string>20C63</string>
-	<key>DTSDKName</key>
-	<string>macosx11.1</string>
-	<key>DTXcode</key>
-	<string>1240</string>
-	<key>DTXcodeBuild</key>
-	<string>12D4e</string>
+	<string>1.3.0</string>
 	<key>IOKitPersonalities</key>
 	<dict>
+		<key>IntelBTUnified</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>local.IntelBTUnified</string>
+			<key>IOClass</key>
+			<string>IntelBTUnified</string>
+			<key>IOMatchCategory</key>
+			<string>IntelBTUnified</string>
+			<key>IOProviderClass</key>
+			<string>IOResources</string>
+			<key>IOResourceMatch</key>
+			<string>IOKit</string>
+		</dict>
+		<key>IntelBluetoothFirmware_0025</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>local.IntelBTUnified</string>
+			<key>IOClass</key>
+			<string>IntelBluetoothFirmware</string>
+			<key>IOMatchCategory</key>
+			<string>IntelBluetoothFirmware</string>
+			<key>IOProbeScore</key>
+			<integer>4000</integer>
+			<key>IOProviderClass</key>
+			<string>IOUSBHostDevice</string>
+			<key>idProduct</key>
+			<integer>37</integer>
+			<key>idVendor</key>
+			<integer>32903</integer>
+		</dict>
 		<key>IntelBluetoothFirmware_0026</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>com.zxystd.IntelBluetoothFirmware</string>
+			<string>local.IntelBTUnified</string>
 			<key>IOClass</key>
 			<string>IntelBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -59,10 +67,27 @@
 			<key>idVendor</key>
 			<integer>32903</integer>
 		</dict>
+		<key>IntelBluetoothFirmware_0029</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>local.IntelBTUnified</string>
+			<key>IOClass</key>
+			<string>IntelBluetoothFirmware</string>
+			<key>IOMatchCategory</key>
+			<string>IntelBluetoothFirmware</string>
+			<key>IOProbeScore</key>
+			<integer>4000</integer>
+			<key>IOProviderClass</key>
+			<string>IOUSBHostDevice</string>
+			<key>idProduct</key>
+			<integer>41</integer>
+			<key>idVendor</key>
+			<integer>32903</integer>
+		</dict>
 		<key>IntelBluetoothFirmware_0032</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>com.zxystd.IntelBluetoothFirmware</string>
+			<string>local.IntelBTUnified</string>
 			<key>IOClass</key>
 			<string>IntelBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -76,10 +101,27 @@
 			<key>idVendor</key>
 			<integer>32903</integer>
 		</dict>
+		<key>IntelBluetoothFirmware_0033</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>local.IntelBTUnified</string>
+			<key>IOClass</key>
+			<string>IntelBluetoothFirmware</string>
+			<key>IOMatchCategory</key>
+			<string>IntelBluetoothFirmware</string>
+			<key>IOProbeScore</key>
+			<integer>4000</integer>
+			<key>IOProviderClass</key>
+			<string>IOUSBHostDevice</string>
+			<key>idProduct</key>
+			<integer>51</integer>
+			<key>idVendor</key>
+			<integer>32903</integer>
+		</dict>
 		<key>IntelBluetoothFirmware_0035</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>com.zxystd.IntelBluetoothFirmware</string>
+			<string>local.IntelBTUnified</string>
 			<key>IOClass</key>
 			<string>IntelBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -96,7 +138,7 @@
 		<key>IntelBluetoothFirmware_0036</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>com.zxystd.IntelBluetoothFirmware</string>
+			<string>local.IntelBTUnified</string>
 			<key>IOClass</key>
 			<string>IntelBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -113,7 +155,7 @@
 		<key>IntelBluetoothFirmware_0038</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>com.zxystd.IntelBluetoothFirmware</string>
+			<string>local.IntelBTUnified</string>
 			<key>IOClass</key>
 			<string>IntelBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -127,44 +169,10 @@
 			<key>idVendor</key>
 			<integer>32903</integer>
 		</dict>
-		<key>IntelBluetoothFirmware_3165</key>
+		<key>IntelBluetoothFirmware_07DC</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>com.zxystd.IntelBluetoothFirmware</string>
-			<key>IOClass</key>
-			<string>IntelBluetoothFirmware</string>
-			<key>IOMatchCategory</key>
-			<string>IntelBluetoothFirmware</string>
-			<key>IOProbeScore</key>
-			<integer>4000</integer>
-			<key>IOProviderClass</key>
-			<string>IOUSBHostDevice</string>
-			<key>idProduct</key>
-			<integer>2602</integer>
-			<key>idVendor</key>
-			<integer>32903</integer>
-		</dict>
-		<key>IntelBluetoothFirmware_3168</key>
-		<dict>
-			<key>CFBundleIdentifier</key>
-			<string>com.zxystd.IntelBluetoothFirmware</string>
-			<key>IOClass</key>
-			<string>IntelBluetoothFirmware</string>
-			<key>IOMatchCategory</key>
-			<string>IntelBluetoothFirmware</string>
-			<key>IOProbeScore</key>
-			<integer>4000</integer>
-			<key>IOProviderClass</key>
-			<string>IOUSBHostDevice</string>
-			<key>idProduct</key>
-			<integer>2727</integer>
-			<key>idVendor</key>
-			<integer>32903</integer>
-		</dict>
-		<key>IntelBluetoothFirmware_726x</key>
-		<dict>
-			<key>CFBundleIdentifier</key>
-			<string>com.zxystd.IntelBluetoothFirmware</string>
+			<string>local.IntelBTUnified</string>
 			<key>IOClass</key>
 			<string>IntelBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -178,10 +186,27 @@
 			<key>idVendor</key>
 			<integer>32903</integer>
 		</dict>
-		<key>IntelBluetoothFirmware_8265</key>
+		<key>IntelBluetoothFirmware_0A2A</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>com.zxystd.IntelBluetoothFirmware</string>
+			<string>local.IntelBTUnified</string>
+			<key>IOClass</key>
+			<string>IntelBluetoothFirmware</string>
+			<key>IOMatchCategory</key>
+			<string>IntelBluetoothFirmware</string>
+			<key>IOProbeScore</key>
+			<integer>4000</integer>
+			<key>IOProviderClass</key>
+			<string>IOUSBHostDevice</string>
+			<key>idProduct</key>
+			<integer>2602</integer>
+			<key>idVendor</key>
+			<integer>32903</integer>
+		</dict>
+		<key>IntelBluetoothFirmware_0A2B</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>local.IntelBTUnified</string>
 			<key>IOClass</key>
 			<string>IntelBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -195,10 +220,10 @@
 			<key>idVendor</key>
 			<integer>32903</integer>
 		</dict>
-		<key>IntelBluetoothFirmware_926x</key>
+		<key>IntelBluetoothFirmware_0AA7</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>com.zxystd.IntelBluetoothFirmware</string>
+			<string>local.IntelBTUnified</string>
 			<key>IOClass</key>
 			<string>IntelBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -208,14 +233,14 @@
 			<key>IOProviderClass</key>
 			<string>IOUSBHostDevice</string>
 			<key>idProduct</key>
-			<integer>37</integer>
+			<integer>2727</integer>
 			<key>idVendor</key>
 			<integer>32903</integer>
 		</dict>
-		<key>IntelBluetoothFirmware_9560</key>
+		<key>IntelBluetoothFirmware_0AAA</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>com.zxystd.IntelBluetoothFirmware</string>
+			<string>local.IntelBTUnified</string>
 			<key>IOClass</key>
 			<string>IntelBluetoothFirmware</string>
 			<key>IOMatchCategory</key>
@@ -229,55 +254,31 @@
 			<key>idVendor</key>
 			<integer>32903</integer>
 		</dict>
-		<key>IntelBluetoothFirmware_ax200</key>
-		<dict>
-			<key>CFBundleIdentifier</key>
-			<string>com.zxystd.IntelBluetoothFirmware</string>
-			<key>IOClass</key>
-			<string>IntelBluetoothFirmware</string>
-			<key>IOMatchCategory</key>
-			<string>IntelBluetoothFirmware</string>
-			<key>IOProbeScore</key>
-			<integer>4000</integer>
-			<key>IOProviderClass</key>
-			<string>IOUSBHostDevice</string>
-			<key>idProduct</key>
-			<integer>41</integer>
-			<key>idVendor</key>
-			<integer>32903</integer>
-		</dict>
-		<key>IntelBluetoothFirmware_ax210</key>
-		<dict>
-			<key>CFBundleIdentifier</key>
-			<string>com.zxystd.IntelBluetoothFirmware</string>
-			<key>IOClass</key>
-			<string>IntelBluetoothFirmware</string>
-			<key>IOMatchCategory</key>
-			<string>IntelBluetoothFirmware</string>
-			<key>IOProbeScore</key>
-			<integer>4000</integer>
-			<key>IOProviderClass</key>
-			<string>IOUSBHostDevice</string>
-			<key>idProduct</key>
-			<integer>51</integer>
-			<key>idVendor</key>
-			<integer>32903</integer>
-		</dict>
 	</dict>
 	<key>LSMinimumSystemVersion</key>
-	<string>10.12</string>
+	<string>12.0</string>
 	<key>NSHumanReadableCopyright</key>
-	<string>Copyright © 2019 钟先耀. All rights reserved.</string>
+	<string>GPL-3.0-only. Basado en IntelBluetoothFirmware/IntelBTPatcher (zxystd, OpenIntelWireless) y BlueToolFixup (acidanthera).</string>
 	<key>OSBundleLibraries</key>
 	<dict>
+		<key>as.vit9696.Lilu</key>
+		<string>1.4.7</string>
 		<key>com.apple.iokit.IOUSBHostFamily</key>
 		<string>1.2</string>
+		<key>com.apple.kpi.bsd</key>
+		<string>12.0.0</string>
+		<key>com.apple.kpi.dsep</key>
+		<string>12.0.0</string>
 		<key>com.apple.kpi.iokit</key>
-		<string>16.7</string>
+		<string>12.0.0</string>
 		<key>com.apple.kpi.libkern</key>
-		<string>16.7</string>
+		<string>12.0.0</string>
 		<key>com.apple.kpi.mach</key>
-		<string>16.7</string>
+		<string>12.0.0</string>
+		<key>com.apple.kpi.unsupported</key>
+		<string>12.0.0</string>
 	</dict>
+	<key>OSBundleRequired</key>
+	<string>Root</string>
 </dict>
 </plist>
