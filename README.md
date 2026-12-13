@@ -9,6 +9,12 @@ macOS on the Core m3-8100Y Microsoft Surface Go 2 thanks to [Acidanthera's OpenC
 > You may however head over to [jalower's repo for the Pentium Gold Y4425 Microsoft Surface Go 2](https://github.com/jalower/Surface_Go_2_Opencore) if you wish to run macOS on the `Pentium Gold` variant of the Surface Go 2.
 
 > [!WARNING]
+> ### Updating your EFI to my latest EFI folder on macOS Sequoia or Tahoe
+> 
+> If you installed `macOS Sequoia or Tahoe` with an earlier version of my EFI folder which required root patching with the `OCLP-Mod` utility and wish to update your EFI to my latest EFI which eliminates the need for a firmware downgrade and root patching, you <ins>**MUST**</ins> roll back the root patches before booting with the new EFI folder. Failing to do so will very likely result in a kernel panic on boot and thus an unbootable system! Please make sure you have a bootable USB stick with a backup of your working EFI folder on hand before proceeding with the update!
+>
+> To roll back the root patches, open the `OCLP-Mod` app, click on the upper right option (the same button used to apply the root patches) and wait for the process to complete. Now you may reboot your SL3 with the latest and greatest EFI folder downloaded from this repository. Once everything is confirmed working, you can uninstall the `OCLP-Mod` app with the [official uninstaller](https://github.com/laobamac/OCLP-Mod/releases/download/3.1.9/OCLP-Mod-Uninstaller.pkg).
+> 
 > ### Installing or upgrading to macOS Tahoe
 >
 > As of January 2026, the Type Cover works in the installer and on the installed system, but it causes a kernel panic on restart, shutdown and when detaching and attaching the Type Cover to the SGO2. While working on a fix, I recommend using an external USB keyboard and mouse to complete the upgrade or install of macOS Tahoe. It is abolutely possible to install or upgrade to Tahoe with the Type Cover attached, but keep in mind that you'll have to forcefully shutdown the SGO2 everytime the installer attempts to reboot and hangs due to the kernel panic.
@@ -22,20 +28,19 @@ macOS on the Core m3-8100Y Microsoft Surface Go 2 thanks to [Acidanthera's OpenC
 > If you wish to enable `FileVault` disk encryption in macOS Tahoe, [carefully read the section below](https://github.com/jlempen/Surface-Laptop-3-OpenCore/tree/main#fixing-filevault-when-upgrading-to-macos-tahoe).
 
 ## Latest News
+* (20261213) Use [ForbiddenItlwm](https://github.com/retropineaple/ForbiddenItlwm) to replace all [AirportItlwm](https://github.com/OpenIntelWireless) kexts for Tahoe, Sequoia, Sonoma and Ventura. No need for root patches on Tahoe and Sequoia any more!
+* (20261213) Use [IntelBTUnified](https://github.com/laguillo/IntelBTUnified) to replace all Bluetooth related kexts
+* (20261213) Replaced the old `DisablePROCHOT.efi` driver with the new fork by [Magniquick](https://github.com/Magniquick/DisablePROCHOT/)
+* (20261213) Added the [SimpleHDA.kext](https://github.com/laobamac/SimpleHDA) which fixes audio without the need for root patches on macOS Tahoe
 * (20260127) Added instructions to enable Wifi in the macOS Sequoia and Tahoe installer ([see section below](https://github.com/jlempen/Surface-Go-2-OpenCore/tree/main#enabling-the-intel-wireless-card-in-the-macos-sequoia-and-tahoe-installer)).
 * (20260111) Added the `apfs_aligned.efi` driver to fix `FileVault` when upgrading to macOS Tahoe ([see section below](https://github.com/jlempen/Surface-Go-2-OpenCore/tree/main#fixing-filevault-when-upgrading-to-macos-tahoe)).
-* (20260110) Added resources and instructions to enable `AirportItlwm.kext` on macOS Sequoia and Tahoe ([see section below](https://github.com/jlempen/Surface-Go-2-OpenCore/tree/main?tab=readme-ov-file#enabling-the-intel-wireless-card-in-macos-sequoia-and-tahoe)).
-* (20260110) Fixing audio in macOS Tahoe ([see section below](https://github.com/jlempen/Surface-Go-2-OpenCore/tree/main#fixing-audio-on-macos-tahoe)).
-* (20251102) With the stuff merged today, `macOS Tahoe` installs and runs quite nicely on the SGO2. At the moment, restarting or shutting down the system will cause a kernel panic. Likewise when detaching and attaching the Type Cover.
-* (20251102) New Bluetooth fixes for `macOS Sequoia` and hopefully `macOS Tahoe` as well.
-* (20251102) Recent Linux distros such as `Fedora 43` should now appear in the OpenCore picker thanks to updated `btrfs_x64.efi` and `ext4_x64.efi` filesystem drivers.
 
 ## Software Specifications
 | Software         | Version                            |
 | ---------------- | ---------------------------------- |
 | Target device    | Microsoft Surface Go 2 with Core m3-8100Y processor |
-| Target OS        | Apple macOS 13 Ventura, 14 Sonoma, 15 Sequoia, 26 Tahoe (experimental) |
-| OpenCore         | [MOD-OC v1.0.7](https://github.com/wjz304/OpenCore_NO_ACPI_Build/releases/download/1.0.7_ffbd7f5/OpenCore-Mod-1.0.7-RELEASE.zip) |
+| Target OS        | Apple macOS 26 Tahoe, 15 Sequoia, 14 Sonoma and 13 Ventura |
+| OpenCore         | [MOD-OC v1.0.9](https://github.com/wjz304/OpenCore_NO_ACPI_Build/releases/download/1.0.9_3ae03d9/OpenCore-Mod-1.0.9-RELEASE.zip) |
 | SMBIOS           | MacBookAir8,1 |
 | SSD format       | APFS file system, GPT partition table |
 
@@ -49,6 +54,10 @@ The battery runtime is around five hours.
 > [!IMPORTANT]
 > For macOS to be able to boot on the Surface Go 2, the `Secure Boot` option _**must be disabled**_ [in the UEFI](https://github.com/jlempen/Surface-Go-2-OpenCore/blob/main/README.md#uefi-settings). The boot screen will then display a large red bar with a padlock symbol at the top of the display when Secure Boot is disabled.
 
+> [!IMPORTANT]
+> If your Surface Go 2 randomly shuts down due to overheating during the macOS installation process, disable the `DisablePROCHOT.efi` driver in the `UEFI -> Drivers` section of your `config.plist` file.
+> Once macOS is up and running, you can enable the driver again.
+
 ## Disclaimer
 This repository is neither a howto nor an installation manual. Using these files requires at least basic knowledge of [Acidanthera's OpenCore bootloader](https://github.com/acidanthera/OpenCorePkg), ACPI, UEFI and the art of hackintoshing in general. I recommend reading the excellent [Dortania's OpenCore Install Guide](https://dortania.github.io/OpenCore-Install-Guide), as well as all its linked resources. For those who wish to improve their hackintoshing knowledge, [5T33Z0's OC-Little-Translated](https://github.com/5T33Z0/OC-Little-Translated) repository is the most comprehensive resource I've found on the subject.
 
@@ -59,13 +68,11 @@ I recommend completely erasing the device's SSD by creating a new GPT partition 
 
 Please be aware that all `PlatformInfo` and `SMBIOS` information was removed from the OpenCore `config.plist` files. Users will therefore need to generate their own `PlatformInfo` with [CorpNewt's GenSMBIOS tool](https://github.com/corpnewt/GenSMBIOS) before attempting to boot a Surface Go 2 with this repository's EFI folder.
 
-`AirportItlwm-Ventura.kext`, `AirportItlwm-Sonoma140.kext`, `AirportItlwm-Sonoma144.kext` and `AirportItlwm-Sequoia-Tahoe.kext` from the [OpenIntelWireless repo](https://github.com/OpenIntelWireless/itlwm) are drivers required to enable the Wifi chip. This EFI will dynamically load the appropriate kext for macOS Ventura, Sonoma, Sequoia or Tahoe depending on the running kernel. No need to manually replace the kext file when updating your version of macOS. 
+`ForbiddenItlwm-Ventura.kext`, `ForbiddenItlwm-Sonoma.kext`, `ForbiddenItlwm-Sequoia.kext` and `ForbiddenItlwm-Tahoe.kext` from the [retropineaple repo](https://github.com/retropineaple/ForbiddenItlwm) are drivers required to enable the Wifi chip. This EFI will dynamically load the appropriate kext for macOS Ventura, Sonoma, Sequoia or Tahoe depending on the running kernel. No need to manually replace the kext file when updating your version of macOS. 
 
-In macOS Sequoia and Tahoe, you'll need to apply root patches with [Laobamac's OCLP-Mod Patcher](https://github.com/laobamac/OCLP-Mod/releases) once the OS is up and running in order to enable the Intel Wifi chip. [Head over to the instructions.](https://github.com/jlempen/Surface-Go-2-OpenCore/tree/main?tab=readme-ov-file#enabling-the-intel-wireless-card-in-macos-sequoia-and-tahoe).
+the `Itlwm.kext` driver and its companion app [HeliPort](https://github.com/joshcalvert47/HeliPort) are included but disabled in this EFI for those who prefer to connect to their Wifi network this way. You'll find the latest stable `HeliPort.dmg` in the [Tools folder](https://github.com/jlempen/Surface-Go-2-OpenCore/blob/main/Tools/HeliPort.dmg) of this repo.
 
-the `Itlwm.kext` driver and its companion app [HeliPort](https://github.com/OpenIntelWireless/HeliPort/releases) are included but disabled in this EFI for those who prefer to connect to their Wifi network this way. You'll find the latest stable `HeliPort.dmg` in the [Tools folder](https://github.com/jlempen/Surface-Go-2-OpenCore/blob/main/Tools/HeliPort.dmg) of this repo.
-
-The macOS installer USB sticks created on Linux or Windows are __online__ installers which require a working Internet connection. To install macOS Sequoia or Tahoe with an online installer, you'll need to disable the `AirportItlwm.kext` Intel Wifi driver and use the `itlwm.kext` Intel Wifi driver instead. To do so, [follow the instructions here](https://github.com/jlempen/Surface-Go-2-OpenCore/tree/main#enabling-the-intel-wireless-card-in-the-macos-sequoia-and-tahoe-installer). You could also use an USB to Ethernet adapter to connect to your router with a good old Ethernet cable.
+The macOS installer USB sticks created on Linux or Windows are __online__ installers which require a working Internet connection. To install macOS Sequoia or Tahoe with an online installer, you'll need to disable the `ForbiddenItlwm.kext` Intel Wifi driver and use the `itlwm.kext` Intel Wifi driver instead. To do so, [follow the instructions here](https://github.com/jlempen/Surface-Go-2-OpenCore/tree/main#enabling-the-intel-wireless-card-in-the-macos-sequoia-and-tahoe-installer). You could also use an USB to Ethernet adapter to connect to your router with a good old Ethernet cable.
 
 Windows and Linux should be detected automagically by the OpenCore boot loader even when installed after macOS.
 
@@ -199,7 +206,7 @@ Keep in mind that once the Surface Go 2 hibernates, you need to let it hibernate
 ## Turning off BD PROCHOT
 On this device, BD PROCHOT will activate at temperatures as low as 60°C ~ 70°C. When it kicks in, the CPU will throttle down to 0.4Ghz, making the device more or less unusable. That's why BD PROCHOT needs to be disabled in order to increase the performance of the machine.
 
-You may use [arter97's DisablePROCHOT UEFI extension](https://github.com/arter97/DisablePROCHOT) which is already included in the EFI/OC/Drivers folder to disable BD PROCHOT. However, if the CPU continues to be fully loaded with BD PROCHOT disabled, the temperature may increase up to 90°C. Beyond 90°C, the device will become unstable and either crash or power off. To avoid this, the temperature needs to be kept under control.
+You may use the [DisablePROCHOT UEFI extension](https://github.com/Magniquick/DisablePROCHOT) which is already included in the EFI/OC/Drivers folder to disable BD PROCHOT. However, if the CPU continues to be fully loaded with BD PROCHOT disabled, the temperature may increase up to 90°C. Beyond 90°C, the device will become unstable and either crash or power off. To avoid this, the temperature needs to be kept under control.
 
 The DisablePROCHOT.efi driver is included but disabled in both config.plist files, as enabling it leads to the CPU overheating and the computer shutting down during install. You may enable the driver once macOS is installed on the device.
 </details>
@@ -273,77 +280,18 @@ Repeat for every UEFI variable you wish to revert to its default value.
 </details>
 
 <details>
-  <summary>Enabling the Intel Wireless Card in macOS Sequoia and Tahoe</summary>
-  
-## Enabling the Intel Wireless Card in macOS Sequoia and Tahoe
-
-### Using the AirportItlwm.kext driver and root patching
-It is now possible to have Intel WiFi with native Airport features on macOS Sequoia and Tahoe by enabling the `AirportItlwm.kext` driver for macOS Ventura provided by [the OpenIntelWireless project](https://openintelwireless.github.io/). 
-
-`AirportItlwm.kext` uses Apple's IO80211Family. It provides certain Airport features but lacks stability compared with `itlwm.kext` due to the ambiguity of reverse engineering.
-
-To enable the `AirportItlwm.kext` driver, download and install the latest release of [Laobamac's OCLP-Mod Patcher](https://github.com/laobamac/OCLP-Mod/releases).
-
-Launch the OCLP-Mod Patcher, this may take a few seconds. As of January 2026, the tool is only available in Chinese.
-
-Now click on the upper right button to select the Root Patching option:
-<img width="712" height="443" alt="Screenshot 2026-01-10 at 00 43 16" src="https://github.com/user-attachments/assets/3af5464a-836b-4f71-a0fc-8ac8bd4af304" />
-
-Then click on the highlighted button or press Enter to start the patching process:
-<img width="712" height="443" alt="Screenshot 2026-01-10 at 00 46 51" src="https://github.com/user-attachments/assets/843687df-655f-47ea-bfc8-5b3f06681756" />
-
-Once the patching is done, click on the highlighted button or press Enter to close the tool and restart your computer. Your Intel wireless card should be working now.
-
-> [!IMPORTANT]
-> You'll need to repeat the above steps after every macOS update!
-
-### Using the Itlwm.kext driver
-`itlwm.kext` uses Apple's IOEthernet rather than IO80211. It is purely based on open-source resources, provides a stabler and faster performance, and the ability to unload on Kernels that use prelined kernel.
-
-To enable Intel WiFi with the `itlwm.kext` driver, open the `Kernel -> Add` tab in your `config.plist` file.
-
-Enable the following kext:
-```
-itlwm.kext
-```
-
-Then disable the following kexts:
-
-```
-IOSkywalkFamily.kext
-IO80211FamilyLegacy.kext
-IO80211FamilyLegacy.kext/Contents/PlugIns/AirPortBrcmNIC.kext
-AMFIPass.kext
-AirportItlwm-Sequoia-Tahoe.kext
-```
-
-Now head over to the `Kernel -> Block` tab and disable the `com.apple.iokit.IOSkywalkFamily` item.
-
-Then head over to the `NVRAM` tab, select the `7C436110-AB2A-4BBB-A880-FE41995C9F82` UUID and remove the `-amfipassbeta` argument from the `boot-args` key.
-
-Save and close the `config.plist` file and reboot your computer.
-
-Download and install the latest `HeliPort` Intel WiFi client for `itlwm` from [the OpenIntelWireless project](https://openintelwireless.github.io/HeliPort/#download).
-
-Add the `HeliPort` client to your login items and hide the macOS WiFi icon from the Menu Bar.
-</details>
-
-<details>
   <summary>Enabling the Intel Wireless Card in the macOS Sequoia and Tahoe installer</summary>
   
 ## Enabling the Intel Wireless Card in the macOS Sequoia and Tahoe installer
-To have working Wifi in the installer for macOS Sequoia or Tahoe, you'll need to disable the `AirportItlwm.kext` driver and use the `itlwm.kext` driver instead.
+To have working Wifi in the installer for macOS Sequoia or Tahoe, you'll need to disable the `ForbiddenItlwm.kext` driver and use the `itlwm.kext` driver instead.
 
 Open the `Kernel -> Add` tab in your `config.plist` file.
 
 Disable the following kexts:
 
 ```
-IOSkywalkFamily.kext
-IO80211FamilyLegacy.kext
-IO80211FamilyLegacy.kext/Contents/PlugIns/AirPortBrcmNIC.kext
-AMFIPass.kext
-AirportItlwm-Sequoia-Tahoe.kext
+ForbiddenItlwm-Sequoia.kext
+ForbiddenItlwm-Tahoe.kext
 ```
 
 Then enable the following kext:
@@ -352,35 +300,13 @@ Then enable the following kext:
 itlwm.kext
 ```
 
-Then head over to the `Kernel -> Block` tab and disable the following line:
-```
-com.apple.iokit.IOSkywalkFamily
-```
-
 Save and close the `config.plist` file.
 
 Then open the `info.plist` file inside the `itlwm.kext` and add the name and password for your Wifi network in the `ssid` and `password` fields. Save and close the file and reboot into the macOS installer. Your installer should automagically connect to your Wifi network now.
 
 <img width="930" height="771" alt="Image" src="https://github.com/user-attachments/assets/094a62e7-bb90-4d8b-a92e-57f7c4a4f682" />
 
-Once macOS Sequoia or Tahoe is up and running, you may switch back to the `AirportItlwm.kext` driver by reverting the changes you made above, then [follow my instructions](https://github.com/jlempen/Surface-Go-2-OpenCore/tree/main#enabling-the-intel-wireless-card-in-macos-sequoia-and-tahoe) to apply the root patches which enable the Intel Wifi chip.
-</details>
-
-<details>
-  <summary>Fixing audio on macOS Tahoe</summary>
-  
-## Fixing audio on macOS Tahoe
-
-### By root patching
-As Apple removed the `AppleHDA.kext` from macOS Tahoe, [Acidanthera's AppleALC.kext](https://github.com/acidanthera/AppleALC) won't work on macOS Tahoe out of the box and audio is broken. To fix this, simply run [Laobamac's OCLP-Mod Patcher](https://github.com/laobamac/OCLP-Mod/releases) a second time once you have [fixed the Intel wireless card](https://github.com/jlempen/Surface-Laptop-3-OpenCore/tree/main?tab=readme-ov-file#enabling-the-intel-wireless-card-in-macos-sequoia-and-tahoe) and Internet is working again. The reason for this is that the OCLP-Mod Patcher needs to download the Kernel Development Kit from Apple's servers in order to reinstall the `AppleHDA.kext` on your macOS Tahoe partition and to do so, it needs a working Internet connection. 
-
-### By installing the VoodooHDA audio driver
-Another way to get back the internal speakers and microphone on macOS Tahoe is to install [SergeySlice's VoodooHDA audio driver](https://github.com/CloverHackyColor/VoodooHDA) with [chris1111's convenient VoodooHDA-Tahoe installer](https://github.com/chris1111/VoodooHDA-Tahoe).
-Before installing the VoodooHDA driver, you need to disable the `AppleALC.kext` driver in your `config.plist` file under `Kernel -> Add` and reboot your computer.
-
-Then [grab the latest installer](https://github.com/jlempen/Surface-Laptop-3-OpenCore/blob/main/Tools/VoodooHDA-Tahoe.pkg) from the Tools folder in my repository, launch the installer and follow the instructions.
-
-Once you're back in macOS Tahoe after a reboot, head over to `System Settings -> Sound -> Output & Input` and select the `Output` tab, then select `Speaker (Analog)` as your sound output device.
+Once macOS Sequoia or Tahoe is up and running, you may switch back to the `ForbiddenItlwm.kext` driver by reverting the changes you made above.
 </details>
 
 <details>
@@ -389,7 +315,7 @@ Once you're back in macOS Tahoe after a reboot, head over to `System Settings ->
 ## Fixing broken Bluetooth on Wake from Hibernation
 After the device wakes up from Hibernation, Bluetooth may be broken / unable to connect.
 
-A very simple fix for this issue is to [download and install Bluesnooze](https://github.com/odlp/bluesnooze). Launch the app, enable `Launch at login` and you're done!
+A very simple fix for this issue is to [download and install Bluesnooze](https://github.com/mre/bluesnooze). Launch the app, enable `Launch at login` and you're done!
 </details>
 
 <details>
@@ -417,6 +343,8 @@ Follow the nice instructions [on Jac Timms' website](https://www.ichi.co.uk/blog
   
 ## Enabling native HiDPI display settings in macOS
 On the installed macOS system, the default display resolution is too small for a small device such as the Surface Go 2. To enable the native HiDPI settings in the Display Preferences of macOS, download and run the [one-key-hidpi](https://github.com/jlempen/one-key-hidpi) script and select the option `(4) 1920x1280 Display`. This fork of [xzhih's one-key-hidpi tool](https://github.com/xzhih/one-key-hidpi) was modified to add the 1920x1280 resolution needed for the Surface Go 2.
+
+You may also download and install [BetterDisplay](https://github.com/waydabber/BetterDisplay) to change and manage the display resolutions on the Surface Go 2.
 </details>
 
 <details>
@@ -465,7 +393,7 @@ The most convenient way to show/hide the On-Screen Keyboard when using the Surfa
   <summary>Fixing broken Apple Messages and FaceTime</summary>
   
 ## Fixing broken Apple Messages and FaceTime on macOS Sonoma
-To fix issues with Apple Messages and FaceTime related to the [Intel Wireless driver](https://github.com/OpenIntelWireless/itlwm) on macOS Sonoma, disable all `AirportItlwm-***.kext` entries under `Kernel -> Add` in your `config.plist` file and use the [itlwm_v2.3.0_stable.kext.zip](https://github.com/OpenIntelWireless/itlwm/releases/download/v2.3.0/itlwm_v2.3.0_stable.kext.zip) and its companion app [HeliPort](https://github.com/OpenIntelWireless/HeliPort/releases/download/v1.4.1/HeliPort.dmg) instead.
+To fix issues with Apple Messages and FaceTime related to the [Intel Wireless driver](https://github.com/OpenIntelWireless/itlwm) on macOS Sonoma, disable all `ForbiddenItlwm-***.kext` entries under `Kernel -> Add` in your `config.plist` file and use the [itlwm_v2.3.0_stable.kext.zip](https://github.com/OpenIntelWireless/itlwm/releases/download/v2.3.0/itlwm_v2.3.0_stable.kext.zip) and its companion app [HeliPort](https://github.com/OpenIntelWireless/HeliPort/releases/download/v1.4.1/HeliPort.dmg) instead.
 
 The latest version 2.3.0 of `itlwm.kext` is already included in the Kext folder and `config.plist` file.
 </details>
