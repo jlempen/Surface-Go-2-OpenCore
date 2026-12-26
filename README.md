@@ -16,6 +16,7 @@ macOS on the Core m3-8100Y Microsoft Surface Go 2 thanks to [Acidanthera's OpenC
 > When  <ins>**upgrading**</ins> your existing installation to macOS Tahoe, you <ins>**MUST**</ins> follow the [instructions here](https://github.com/jlempen/Surface-Go-2-OpenCore#installing-or-upgrading-to-macos-tahoe-1).
 
 ## Latest News
+* (20261225) Added [VoodooUSBPTP](https://github.com/yuanshuai2017/VoodooUSBPTP) to fix the kernel panic on restart and shutdown and when attaching or detaching the folio keyboard on macOS Tahoe
 * (20261213) Use [ForbiddenItlwm](https://github.com/retropineaple/ForbiddenItlwm) to replace all [AirportItlwm](https://github.com/OpenIntelWireless) kexts for Tahoe, Sequoia, Sonoma and Ventura. No need for root patches on Tahoe and Sequoia any more!
 * (20261213) Use [IntelBTUnified](https://github.com/laguillo/IntelBTUnified) to replace all Bluetooth related kexts
 * (20261213) Replaced the old `DisablePROCHOT.efi` driver with the new fork by [Magniquick](https://github.com/Magniquick/DisablePROCHOT/)
