@@ -10,10 +10,10 @@ macOS on the Core m3-8100Y Microsoft Surface Go 2 thanks to [Acidanthera's OpenC
 
 > [!WARNING]
 > ### Updating your EFI to my latest EFI folder on macOS Sequoia or Tahoe
-> When updating your EFI folder to my latest version, you <ins>**MUST**</ins> follow the [instructions here](https://github.com/jlempen/Yoga-Duet-7-13IML05-OpenCore#updating-your-efi-to-my-latest-efi-folder-on-macos-sequoia-or-tahoe-1).
+> When updating your EFI folder to my latest version, you <ins>**MUST**</ins> follow the [instructions here](https://github.com/jlempen/Surface-Go-2-OpenCore#updating-your-efi-to-my-latest-efi-folder-on-macos-sequoia-or-tahoe-1).
 > 
 > ### Installing or upgrading to macOS Tahoe
-> When  <ins>**upgrading**</ins> your existing installation to macOS Tahoe, you <ins>**MUST**</ins> follow the [instructions here](https://github.com/jlempen/Yoga-Duet-7-13IML05-OpenCore#installing-or-upgrading-to-macos-tahoe-1).
+> When  <ins>**upgrading**</ins> your existing installation to macOS Tahoe, you <ins>**MUST**</ins> follow the [instructions here](https://github.com/jlempen/Surface-Go-2-OpenCore#installing-or-upgrading-to-macos-tahoe-1).
 
 ## Latest News
 * (20261213) Use [ForbiddenItlwm](https://github.com/retropineaple/ForbiddenItlwm) to replace all [AirportItlwm](https://github.com/OpenIntelWireless) kexts for Tahoe, Sequoia, Sonoma and Ventura. No need for root patches on Tahoe and Sequoia any more!
@@ -153,7 +153,7 @@ To roll back the root patches, open the `OCLP-Mod` app, click on the upper right
 ## Installing or upgrading to macOS Tahoe
 When  <ins>**upgrading**</ins> your existing installation to macOS Tahoe, you <ins>**MUST**</ins> log out of your `Apple Account` (iCloud) before proceeding with the upgrade. Furthermore make sure you <ins>**DESELECT**</ins> the option to enable `FileVault` disk encryption in the installer and do not sign into your `Apple Account` (iCloud) until the installer is done and you reach the desktop. Failing to do so will eventually encrypt your disk and prevent you from unlocking your disk with your password on restart.
 
-If `FileVault` disk encryption is enabled in your existing installation of macOS and you wish to keep it enabled in macOS Tahoe, then [carefully read the section below](https://github.com/jlempen/Yoga-Duet-7-13IML05-OpenCore/tree/main#fixing-filevault-when-upgrading-to-macos-tahoe) before proceeding with the upgrade.
+If `FileVault` disk encryption is enabled in your existing installation of macOS and you wish to keep it enabled in macOS Tahoe, then [carefully read the section below](https://github.com/jlempen/Surface-Go-2-OpenCore/tree/main#fixing-filevault-when-upgrading-to-macos-tahoe) before proceeding with the upgrade.
 
 When doing a <ins>**clean install**</ins> of macOS Tahoe, make sure you <ins>**DESELECT**</ins> the option to enable `FileVault` disk encryption in the installer and do not sign into your `Apple Account` (iCloud) until the installer is done and you reach the desktop. Failing to do so will eventually encrypt your disk and prevent you from unlocking your disk with your password on restart.
 
