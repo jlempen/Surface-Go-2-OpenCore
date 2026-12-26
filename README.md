@@ -109,7 +109,7 @@ This repository uses the unofficial OpenCore_NO_ACPI_Build fork of OpenCore by [
 - [x] Power, volume up and volume down buttons
 - [x] Surface Type Cover keyboard with working brightness, volume and mute keys, working caps lock light
 - [x] Surface Type Cover trackpad with native multi-touch 
-- [x] Detaching and attaching the Type Cover (broken in `macOS Tahoe` at the moment)
+- [x] Detaching and attaching the Type Cover
 - [x] Touchscreen
 - [x] Surface Pen
 - [x] MicroSD Card reader
@@ -124,8 +124,6 @@ This repository uses the unofficial OpenCore_NO_ACPI_Build fork of OpenCore by [
   <summary>What needs some more work</summary>
   
 ## What needs some more work
-- [ ] Detaching or attaching the Type Cover causes a kernel panic on macOS Tahoe
-- [ ] Shutdown or restart with the Type Cover attached causes a kernel panic on macOS Tahoe
 - [ ] Sleep (hibernatemode 3) - the device wakes up from sleep displaying the Surface logo on the internal display
 </details>
 
